@@ -510,6 +510,7 @@ function Model.newCustomizedRecipe()
       energy = 1,
       products = {},
       ingredients = {},
+      categories = {defines.mod.recipe_customized_category},
       owner = Player.getName()
   }
   return current_recipe
