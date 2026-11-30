@@ -601,6 +601,7 @@ end
 ---@param current_recipe RecipeData
 function ModelBuilder.setFactoryModuleLine(model, current_recipe)
     if current_recipe ~= nil then
+        ModelBuilder.setFactoryModuleBlock(model.block_root, current_recipe)
         for _, block in pairs(model.blocks) do
             ModelBuilder.setFactoryModuleBlock(block, current_recipe)
         end
@@ -641,6 +642,7 @@ end
 ---@param current_recipe RecipeData
 function ModelBuilder.setBeaconLine(model, current_recipe)
     if current_recipe ~= nil then
+        ModelBuilder.setBeaconBlock(model.block_root, current_recipe)
         for _, block in pairs(model.blocks) do
             ModelBuilder.setBeaconBlock(block, current_recipe)
         end
@@ -677,6 +679,7 @@ end
 ---@param current_recipe RecipeData
 function ModelBuilder.setBeaconModuleLine(model, current_recipe)
     if current_recipe ~= nil then
+        ModelBuilder.setBeaconModuleBlock(model.block_root, current_recipe)
         for _, block in pairs(model.blocks) do
             ModelBuilder.setBeaconModuleBlock(block, current_recipe)
         end
