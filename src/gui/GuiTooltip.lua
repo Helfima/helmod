@@ -233,6 +233,8 @@ function GuiTooltip:appendControlInfo(tooltip, element)
 			table.insert(tooltip_section, { "", "\n", "[img=helmod-tooltip-blank]", " ", { "controls.pipette-item-display-all" } })
 			table.insert(tooltip_section, { "", "\n", "[img=helmod-tooltip-blank]", " ", { "controls.pipette-item-click-right" } })
 		end
+		table.insert(tooltip_section, { "", "\n", "[img=helmod-tooltip-blank]", " ", { "controls.open-factoriopedia" } })
+		table.insert(tooltip_section, { "", "\n", "[img=helmod-tooltip-blank]", " ", { "controls.open-createorwhereused" } })
 		table.insert(tooltip, tooltip_section)
 	end
 end

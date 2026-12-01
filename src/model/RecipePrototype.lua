@@ -322,6 +322,30 @@ function RecipePrototype:getProducts(factory)
         self.is_voider = false
     end
     local factory_prototype = EntityPrototype(factory)
+    local energy_type = factory_prototype:getEnergyTypeInput()
+
+    if self.lua_type == defines.mod.recipes.energy.name then
+        if factory_prototype:getType() == "generator" then
+            if energy_type == "fluid" then
+                local spent_value = 1
+                local spent_fluid =  factory_prototype:getSpentFluid()
+                if spent_fluid ~= nil then
+                    spent_value = spent_value - spent_fluid.amount
+                end
+                local fluid_fuel = factory_prototype:getFluidConsumptionFilter()
+                local fluid_product = factory_prototype:getFluidProductionFilter()
+                if fluid_product ~= nil then
+                    local amount = factory_prototype:getFluidConsumption()
+                    local factor = self:getEnergy()
+                    local ratio = fluid_fuel.heat_capacity / fluid_product.heat_capacity
+                    local fluid_product = { name = fluid_product.name, type = "fluid", amount = amount * factor * spent_value * ratio,
+                        temperature = fluid_product.max_temperature }
+                    table.insert(raw_products, fluid_product)
+                end
+            end
+        end
+    end
+
     local lua_products = {}
     for index, raw_product in pairs(raw_products) do
         local product_id = raw_product.type .. "/" .. raw_product.name

@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.4.2
+Date: 2026-12-01
+  Bugfixes:
+    - Fixed customized recipes that was broken
+    - Fixed set beacon and module when propagate all in the sheet
+    - Fixed fluid production of a generator
+    - Fixed missing information for control Alt and Shift+Alt
+---------------------------------------------------------------------------------------------------
 Version: 2.4.1
 Date: 2026-11-23
   Changes:

@@ -629,7 +629,6 @@ function EntityPrototype:getFluidProduction()
       end
     end
   end
-
   return 0
 end
 
@@ -782,7 +781,7 @@ end
 ---Return fluid consumption filter
 ---@return LuaFluidPrototype
 function EntityPrototype:getFluidConsumptionFilter()
-  if self.lua_prototype ~= nil and (self.lua_prototype.type == "boiler" or self.lua_prototype.type == "fusion-generator") then
+  if self.lua_prototype ~= nil and (self.lua_prototype.type == "boiler" or self.lua_prototype.type == "fusion-generator" or self.lua_prototype.type == "generator") then
     local fluidbox = self:getFluidboxPrototype("input")
     if fluidbox == nil then
       fluidbox = self:getFluidboxPrototype("input-output")
@@ -1296,4 +1295,14 @@ function EntityPrototype:getSciencePackDrainRatePercent()
     return self.lua_prototype.science_pack_drain_rate_percent or 100
   end
   return 100
+end
+
+-------------------------------------------------------------------------------
+---Return spent fluid
+---@return SpentFluidSpecification?
+function EntityPrototype:getSpentFluid()
+  if self.lua_prototype ~= nil and self.lua_prototype.type == "generator" then
+    return self.lua_prototype.spent_fluid
+  end
+  return nil
 end
