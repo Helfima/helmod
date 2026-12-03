@@ -1,6 +1,8 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.2
-Date: 2026-12-01
+Date: 2026-12-03
+  Features:
+    - Added recipe option to use electrical consumption
   Bugfixes:
     - Fixed customized recipes that was broken
     - Fixed set beacon and module when propagate all in the sheet

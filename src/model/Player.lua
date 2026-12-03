@@ -300,9 +300,9 @@ function Player.setSmartToolRecipeConstantCombinator(recipe, type, index)
     local elements = nil
     local recipe_prototype = RecipePrototype(recipe)
     if type == "product" then
-        elements = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
+        elements = recipe_prototype:getQualityProducts(recipe)
     else
-        elements = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+        elements = recipe_prototype:getQualityIngredients(recipe)
     end
     if elements == nil then
         return nil
@@ -354,9 +354,9 @@ function Player.setSmartToolRecipeDisplayPanel(recipe, type, index, always_show)
     local elements = nil
     local recipe_prototype = RecipePrototype(recipe)
     if type == "product" then
-        elements = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
+        elements = recipe_prototype:getQualityProducts(recipe)
     else
-        elements = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+        elements = recipe_prototype:getQualityIngredients(recipe)
     end
     if elements == nil then
         return nil

@@ -160,8 +160,7 @@ function SolverLinkedMatrix:solve(block, parameters, debug)
                         -- check recipe doesn't exist
                         local recipe_prototype = RecipePrototype(recipe)
                         if recipe_prototype:native() == nil then return end
-                        child_products = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
-                        child_ingredients = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+                        child_products = recipe_prototype:getQualityProducts(recipe)
                     end
                     for i, lua_product in pairs(child_products) do
                         -- search the product with the name of linked product
@@ -500,8 +499,8 @@ function SolverLinkedMatrix:get_block_matrix(block, parameters)
                 end
                 child_info.is_technology = recipe.type == "technology"
 
-                child_info.products = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
-                child_info.ingredients = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+                child_info.products = recipe_prototype:getQualityProducts(recipe)
+                child_info.ingredients = recipe_prototype:getQualityIngredients(recipe, self.with_energy)
                 self:add_matrix_row(matrix, child, child_info, is_block, col_index, block.by_product, production, factor)
             end
 

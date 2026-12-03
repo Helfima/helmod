@@ -774,7 +774,6 @@ function RecipeEdition:updateFactoryInfo(event)
         scroll_panel.style.maximal_height = 118
         local recipe_prototype = RecipePrototype(recipe)
         --needed to affect recipe_prototype.is_support_fuel_quality
-        local lua_ingredients = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
         local factories = recipe_prototype:getAllowedMachines()
 
         local factory_table_panel = GuiElement.add(scroll_panel, GuiTable("factory-table"):column(5))
@@ -1504,7 +1503,7 @@ function RecipeEdition:updateObjectInfo(event)
         local cell_scroll_products = GuiElement.add(recipe_table, GuiScroll("products", recipe.id))
         cell_scroll_products.style.maximal_height = 80
         local cell_products = GuiElement.add(cell_scroll_products, GuiTable("products", recipe.id):column(3):style("helmod_table_element"))
-        local lua_products = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
+        local lua_products = recipe_prototype:getQualityProducts(recipe)
         if lua_products ~= nil then
             for index, lua_product in pairs(lua_products) do
                 local product_prototype = Product(lua_product)
@@ -1519,7 +1518,7 @@ function RecipeEdition:updateObjectInfo(event)
         local cell_scroll_ingredients = GuiElement.add(recipe_table, GuiScroll("ingredients", recipe.id))
         cell_scroll_ingredients.style.maximal_height = 80
         local cell_ingredients = GuiElement.add(cell_scroll_ingredients, GuiTable("ingredients", recipe.id):column(5):style("helmod_table_element"))
-        local lua_ingredients = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+        local lua_ingredients = recipe_prototype:getQualityIngredients(recipe)
         if lua_ingredients ~= nil then
             for index, lua_ingredient in pairs(lua_ingredients) do
                 local ingredient_prototype = Product(lua_ingredient)

@@ -438,6 +438,13 @@ function ProductionPanel:updateSubMenuLeftPanel(model, block)
 			GuiElement.add(group_tool, GuiButton(self.classname, "block-consumer", model.id, block_id):sprite("menu", defines.sprites.cookie_cutter.black, defines.sprites.cookie_cutter.black):style("helmod_button_menu"):tooltip({ "helmod_label.block-consumer" }))
 		end
 
+		---consumer
+		if model.with_energy == true then
+			GuiElement.add(group_tool, GuiButton(self.classname, "model-with-energy", model.id, block_id):sprite("menu", defines.sprites.event.white, defines.sprites.event.black):style("helmod_button_menu_selected"):tooltip({ "helmod_label.without-electrical-consumption" }))
+		else
+			GuiElement.add(group_tool, GuiButton(self.classname, "model-with-energy", model.id, block_id):sprite("menu", defines.sprites.event.black, defines.sprites.event.black):style("helmod_button_menu"):tooltip({ "helmod_label.with-electrical-consumption" }))
+		end
+
 		-- reset production %
 		GuiElement.add(group_tool, GuiButton(self.classname, "reset-production", model.id, block_id):sprite("menu", defines.sprites.reset.black, defines.sprites.reset.black):style("helmod_button_menu"):tooltip({ "helmod_button.reset-block-production" }))
 
@@ -1410,7 +1417,7 @@ function ProductionPanel:addTableRowRecipe(gui_table, model, block, recipe)
 			cell_scroll.horizontal_scroll_policy = "never"
 			local cell_ingredients = GuiElement.add(cell_scroll, GuiTable("ingredients", recipe.id):column(display_ingredient_cols):style("helmod_table_list"))
 			local ingredient_color = User.getThumbnailColor(defines.thumbnail_color.names.ingredient_default)
-			local lua_ingredients = recipe_prototype:getQualityIngredients(recipe.factory, recipe.quality)
+			local lua_ingredients = recipe_prototype:getQualityIngredients(recipe, model.with_energy)
 			if #lua_ingredients <= 2*display_ingredient_cols then
 				skip_hidden_products = true
 			end
@@ -2078,6 +2085,12 @@ end
 function ProductionPanel:onEventAccessWrite(event, model, block)
 	local selector_name = "HMRecipeSelector"
 	
+	if event.action == "model-with-energy" then
+		model.with_energy = not model.with_energy
+		ModelCompute.update(model)
+		Controller:send("on_gui_update", event, self.classname)
+	end
+
 	if event.action == "reset-production" then
 		ModelBuilder.updateBlockChildrenProduction(block, 1)
 		ModelCompute.update(model)

@@ -99,7 +99,7 @@ function ModelCompute.update(model)
     if model ~= nil and model.blocks ~= nil then
         -- Add parameters
         Model.appendParameters(model)
-        ModelCompute.updateBlock(model, model.block_root)
+        ModelCompute.updateBlock(model, model.block_root, model.with_energy == true)
         ModelCompute.finalizeBlock(model.block_root, 1)
         model.version = Model.version
     end
@@ -109,7 +109,8 @@ end
 ---Update model
 ---@param model ModelData
 ---@param block BlockData
-function ModelCompute.updateBlock(model, block)
+---@param with_energy? boolean
+function ModelCompute.updateBlock(model, block, with_energy)
     block.time = model.time
     local children = block.children
 
@@ -127,15 +128,15 @@ function ModelCompute.updateBlock(model, block)
         for _, child in spairs(children, defines.sorters.block.sort) do
             local is_block = Model.isBlock(child)
             if is_block then
-                ModelCompute.updateBlock(model, child)
+                ModelCompute.updateBlock(model, child, with_energy)
             end
         end
         ---prepare block
-        ModelCompute.prepareBlockElements(block)
+        ModelCompute.prepareBlockElements(block, with_energy)
 
         ModelCompute.prepareBlockObjectives(block)
 
-        ModelCompute.computeBlock(block, model.parameters)
+        ModelCompute.computeBlock(block, model.parameters, with_energy)
         
         -- TODO
         --ModelCompute.computeResources(model)
@@ -549,10 +550,10 @@ function ModelCompute.prepareBlockObjectives(block)
                 local child_elements = nil
                 local factor = 1
                 if block.by_product == false then
-                    child_elements = recipe_prototype:getQualityIngredients(child.factory, child.quality)
+                    child_elements = recipe_prototype:getQualityIngredients(child)
                     factor = 1
                 else
-                    child_elements = recipe_prototype:getQualityProducts(child.factory, child.quality)
+                    child_elements = recipe_prototype:getQualityProducts(child)
                 end
                 for _, lua_product in pairs(child_elements) do
                     local product = Product(lua_product)
@@ -589,7 +590,8 @@ end
 -------------------------------------------------------------------------------
 ---Prepare products and ingredients of block
 ---@param block BlockData
-function ModelCompute.prepareBlockElements(block)
+---@param with_energy? boolean
+function ModelCompute.prepareBlockElements(block, with_energy)
     local children = block.children
     if children ~= nil then
         local block_products = {}
@@ -610,8 +612,8 @@ function ModelCompute.prepareBlockElements(block)
                 child_ingredients = child.ingredients
             else
                 local recipe_prototype = RecipePrototype(child)
-                child_products = recipe_prototype:getQualityProducts(child.factory, child.quality)
-                child_ingredients = recipe_prototype:getQualityIngredients(child.factory, child.quality)
+                child_products = recipe_prototype:getQualityProducts(child)
+                child_ingredients = recipe_prototype:getQualityIngredients(child, with_energy)
                 child.spoilage = {products={}, ingredients={}}
             end
             -- prepare products
@@ -802,7 +804,9 @@ end
 -------------------------------------------------------------------------------
 ---Compute production block
 ---@param block table
-function ModelCompute.computeBlock(block, parameters)
+---@param parameters any
+---@param with_energy? boolean
+function ModelCompute.computeBlock(block, parameters, with_energy)
     local children = block.children
     block.power = 0
     block.count = 1
@@ -826,6 +830,7 @@ function ModelCompute.computeBlock(block, parameters)
         end
 
         local debug = User.getModGlobalSetting("debug_solver")
+        my_solver.with_energy = with_energy
         my_solver:solve(block, parameters, debug)
         
     end

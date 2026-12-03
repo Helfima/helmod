@@ -189,7 +189,7 @@ end
 ---@return boolean
 function RecipePrototype.isCustomized(object)
     if object == nil then return false end
-    return object.name ~= nil and string.find(object.name, defines.mod.recipe_customized_prefix, 0, true)
+    return object.name ~= nil and string.find(object.name, defines.mod.recipe_customized_prefix, 0, true) ~= nil
 end
 
 -------------------------------------------------------------------------------
@@ -431,10 +431,12 @@ end
 
 -------------------------------------------------------------------------------
 ---Return products array of Prototype
----@param factory table
----@param quality string
+---@param recipe_data RecipeData
 ---@return table
-function RecipePrototype:getQualityProducts(factory, quality)
+function RecipePrototype:getQualityProducts(recipe_data)
+    local factory = recipe_data.factory
+    local beacons = recipe_data.beacons
+    local quality = recipe_data.quality
     if self.lua_type == "orbit" then
         if self.lua_prototype == nil then
             return {}
@@ -512,12 +514,15 @@ end
 
 -------------------------------------------------------------------------------
 ---Return ingredients array of Prototype
----@param factory table
----@param quality string
+---@param recipe_data RecipeData
+---@param with_energy? boolean
 ---@return table
-function RecipePrototype:getQualityIngredients(factory, quality)
+function RecipePrototype:getQualityIngredients(recipe_data, with_energy)
+    local factory = recipe_data.factory
+    local beacons = recipe_data.beacons
+    local quality = recipe_data.quality
     if self.lua_type == "orbit" then
-        local ingredients = self:getIngredients(factory)
+        local ingredients = self:getIngredients(factory, beacons)
         if ingredients[1] ~= nil then
             ingredients[1].quality = quality or "normal"
         end
@@ -528,7 +533,7 @@ function RecipePrototype:getQualityIngredients(factory, quality)
         end
         return ingredients
     end
-    local raw_ingredients = self:getIngredients(factory)
+    local raw_ingredients = self:getIngredients(factory, beacons, with_energy)
     for _, raw_ingredient in pairs(raw_ingredients) do
         if raw_ingredient.type == "item" then
             if self.is_support_fuel_quality == true and raw_ingredient.burnt == true then
@@ -642,7 +647,7 @@ end
 
 -------------------------------------------------------------------------------
 ---Return products array of Prototype (may contain duplicate products)
----@param factory table
+---@param factory FactoryData
 ---@return table
 function RecipePrototype:getRawIngredients(factory)
     if self.lua_type == "orbit" then
@@ -779,9 +784,11 @@ function RecipePrototype:getRocketRecipeEnergy(recipe)
 end
 -------------------------------------------------------------------------------
 ---Return ingredients array of Prototype
----@param factory table
+---@param factory? FactoryData
+---@param beacons? {[uint] : BeaconData}
+---@param with_energy? boolean
 ---@return table
-function RecipePrototype:getIngredients(factory)
+function RecipePrototype:getIngredients(factory, beacons, with_energy)
     local raw_ingredients = self:getRawIngredients(factory)
     if self.lua_prototype ~= nil and factory ~= nil then
         local factory_prototype = EntityPrototype(factory)
@@ -881,6 +888,19 @@ function RecipePrototype:getIngredients(factory)
                     table.insert(raw_ingredients, burner_ingredient)
                 end
             end
+        end
+        if with_energy == true and energy_type == "electric" and beacons ~= nil then
+            local factory_energy = factory.energy / factory.speed
+            local factor = self:getEnergy(factory)
+            local beacon_energy = 0
+            for _, beacon in pairs(beacons) do
+                if Model.countModulesModel(beacon) > 0 then
+                    local variant = beacon.per_factory or 0
+                    beacon_energy = beacon_energy + beacon.energy * variant / factory.speed
+                end
+            end
+            local product = { name = "energy", type = "energy", amount = (factory_energy + beacon_energy) * factor }
+            table.insert(raw_ingredients, product)
         end
     end
     for index, raw_ingredient in pairs(raw_ingredients) do
