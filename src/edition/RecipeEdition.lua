@@ -706,7 +706,7 @@ function RecipeEdition:updateFactoryInfoTool(event)
     local tool_panel, detail_panel = self:getFactoryInfoPanel()
     local model, block, recipe = self:getParameterObjects()
 
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         local factory = recipe.factory
         local factory_prototype = EntityPrototype(factory)
         tool_panel.clear()
@@ -753,11 +753,18 @@ end
 function RecipeEdition:updateFactoryInfo(event)
     local tool_panel, detail_panel = self:getFactoryInfoPanel()
     local model, block, recipe = self:getParameterObjects()
+    detail_panel.clear()
     if recipe ~= nil then
+        if recipe.factory == nil then
+            GuiElement.add(detail_panel, GuiLabel("error"):caption({"helmod_error.missing-factory"}))
+            if recipe.type == defines.mod.recipes.resource.name then
+                GuiElement.add(detail_panel, GuiLabel("error-resource"):caption({"helmod_error.missing-factory-resource"}))
+            end
+            return
+        end
+
         local factory = recipe.factory
         local factory_prototype = EntityPrototype(factory)
-
-        detail_panel.clear()
 
         if Player.hasFeatureQuality() then
             local current_quality = "normal"
@@ -789,7 +796,8 @@ function RecipeEdition:updateFactoryInfo(event)
         ---factory info
         local header_panel = GuiElement.add(detail_panel, GuiTable("table-header"):column(2))
         if factory_prototype:native() == nil then
-            GuiElement.add(header_panel, GuiLabel("label"):caption(factory.name))
+            local factory_name = factory ~= nil and factory.name or "Unknown"
+            GuiElement.add(header_panel, GuiLabel("label"):caption(factory_name))
         else
             GuiElement.add(header_panel, GuiLabel("label"):caption(factory_prototype:getLocalisedName()))
         end
@@ -983,7 +991,7 @@ end
 ---@param type string
 ---@param value? number
 function RecipeEdition:addAlert(cell, factory, type, value)
-    if factory.cap ~= nil and factory.cap[type] ~= nil and factory.cap[type] > 0 then
+    if factory ~= nil and factory.cap ~= nil and factory.cap[type] ~= nil and factory.cap[type] > 0 then
         local tooltip = { "" }
         if ModelCompute.cap_reason[type].cycle ~= nil and ModelCompute.cap_reason[type].cycle > 0 and bit32.band(factory.cap[type], ModelCompute.cap_reason[type].cycle) > 0 then
             table.insert(tooltip, { string.format("helmod_cap_reason.%s-cycle", type) })
@@ -1015,7 +1023,7 @@ function RecipeEdition:updateFactoryModulesActive(event)
     if not (self:isOpened()) then return end
     local tool_panel, module_panel = self:getFactoryModulePanel()
     local model, block, recipe = self:getParameterObjects()
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         local factory = recipe.factory
 
         tool_panel.clear()
@@ -1064,7 +1072,7 @@ function RecipeEdition:updateFactoryModules(event)
     if not (self:isOpened()) then return end
     local tool_panel, module_panel = self:getFactoryModulePanel()
     local model, block, recipe = self:getParameterObjects()
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         local factory_switch_priority = User.getParameter("factory_switch_priority")
 
         module_panel.clear()
@@ -1160,11 +1168,14 @@ function RecipeEdition:updateBeaconInfo(event)
     if event.is_queue == true then return end
     local tool_panel, detail_panel = self:getBeaconInfoPanel()
     local model, block, recipe = self:getParameterObjects()
+    detail_panel.clear()
     if recipe ~= nil then
+        if recipe.factory == nil then
+            GuiElement.add(detail_panel, GuiLabel("error"):caption({"helmod_error.missing-beacon"}))
+            return
+        end
         local beacon = ModelBuilder.getCurrentBeacon(recipe)
         local beacon_prototype = EntityPrototype(beacon)
-
-        detail_panel.clear()
 
         if Player.hasFeatureQuality() then
             local current_quality = beacon.quality or "normal"
@@ -1234,7 +1245,7 @@ end
 function RecipeEdition:updateBeaconInfoTool(event)
     local tool_panel, detail_panel = self:getBeaconInfoPanel()
     local model, block, recipe = self:getParameterObjects()
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         local beacon = ModelBuilder.getCurrentBeacon(recipe)
 
         tool_panel.clear()
@@ -1297,7 +1308,7 @@ function RecipeEdition:updateBeaconModulesActive(event)
     if not (self:isOpened()) then return end
     local tool_panel, module_panel = self:getBeaconModulePanel()
     local model, block, recipe = self:getParameterObjects()
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         local beacon = ModelBuilder.getCurrentBeacon(recipe)
 
         tool_panel.clear()
@@ -1345,7 +1356,7 @@ function RecipeEdition:updateBeaconModules(event)
     if not (self:isOpened()) then return end
     local tool_panel, module_panel = self:getBeaconModulePanel()
     local model, block, recipe = self:getParameterObjects()
-    if recipe ~= nil then
+    if recipe ~= nil and recipe.factory ~= nil then
         module_panel.clear()
 
         local beacon_switch_priority = User.getParameter("beacon_switch_priority")

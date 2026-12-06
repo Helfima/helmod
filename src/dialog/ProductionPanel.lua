@@ -1340,7 +1340,7 @@ function ProductionPanel:addTableRowRecipe(gui_table, model, block, recipe)
 			cell_scroll.horizontal_scroll_policy = "never"
 			local cell_products = GuiElement.add(cell_scroll, GuiTable("products", recipe.id):column(display_product_cols):style("helmod_table_list"))
 			local product_color = User.getThumbnailColor(defines.thumbnail_color.names.product_default)
-			local lua_products = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
+			local lua_products = recipe_prototype:getQualityProducts(recipe)
 			if #lua_products <= 2*display_product_cols then
 				skip_hidden_products = true
 			end

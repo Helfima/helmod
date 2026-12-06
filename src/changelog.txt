@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.4.3
+Date: 2026-12-06
+  Bugfixes:
+    - Fixed wrong argument of RecipePrototype:getQualityProducts
+    - Fixed error when factory missing in some cases, added message to choose a standard recipe
+---------------------------------------------------------------------------------------------------
 Version: 2.4.2
 Date: 2026-12-03
   Features:

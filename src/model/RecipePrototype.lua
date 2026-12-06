@@ -434,9 +434,9 @@ end
 ---@param recipe_data RecipeData
 ---@return table
 function RecipePrototype:getQualityProducts(recipe_data)
-    local factory = recipe_data.factory
-    local beacons = recipe_data.beacons
-    local quality = recipe_data.quality
+    local factory = recipe_data ~= nil and recipe_data.factory or nil
+    local beacons = recipe_data ~= nil and recipe_data.beacons or nil
+    local quality = recipe_data ~= nil and recipe_data.quality or nil
     if self.lua_type == "orbit" then
         if self.lua_prototype == nil then
             return {}
@@ -518,9 +518,9 @@ end
 ---@param with_energy? boolean
 ---@return table
 function RecipePrototype:getQualityIngredients(recipe_data, with_energy)
-    local factory = recipe_data.factory
-    local beacons = recipe_data.beacons
-    local quality = recipe_data.quality
+    local factory = recipe_data ~= nil and recipe_data.factory or nil
+    local beacons = recipe_data ~= nil and recipe_data.beacons or nil
+    local quality = recipe_data ~= nil and recipe_data.quality or nil
     if self.lua_type == "orbit" then
         local ingredients = self:getIngredients(factory, beacons)
         if ingredients[1] ~= nil then

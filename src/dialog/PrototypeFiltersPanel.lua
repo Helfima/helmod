@@ -151,7 +151,7 @@ end
 ---Get or create content panel
 ---@return LuaGuiElement
 function PrototypeFiltersPanel:getContentPanel()
-  local flow_panel, content_panel, menu_panel = self:getPanel()
+  local content_panel = self:getScrollFramePanel("content")
   local panel_name = "data-panel"
   if content_panel[panel_name] ~= nil and content_panel[panel_name].valid then
     return content_panel[panel_name]

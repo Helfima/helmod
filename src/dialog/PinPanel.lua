@@ -213,7 +213,7 @@ function PinPanel:addProductionBlockRow(gui_table, model, block, recipe)
         ---products
         local cell_products = GuiElement.add(gui_table, GuiTable("products", recipe.id):column(3))
         cell_products.style.horizontally_stretchable = false
-        local lua_products = recipe_prototype:getQualityProducts(recipe.factory, recipe.quality)
+        local lua_products = recipe_prototype:getQualityProducts(recipe)
         if lua_products ~= nil then
             local hidden_products = {}
 			local show_hidden_pinned_products = User.getParameter("show_hidden_pinned_products")
