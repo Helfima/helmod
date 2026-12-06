@@ -15,7 +15,7 @@ Methodes:
 
 * get_models : Return all models
 * get_recipe(recipe_data) : Return the recipe with products and ingredients
-* open_model(player, model_id) : Open the production panel on a model for a connected player (name or index), as the model list does; return `{ ok = true }` or `{ ok = false, error = "..." }`
+* open_model(player, model_id) : open a model in Helmod's window for a player
 
 To traverse the model, start with the root block `model.block_root` and to traverse each block `block.children`
 
