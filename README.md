@@ -15,6 +15,7 @@ Methodes:
 
 * get_models : Return all models
 * get_recipe(recipe_data) : Return the recipe with products and ingredients
+* open_model(player, model_id) : open a model in Helmod's window for a player
 
 To traverse the model, start with the root block `model.block_root` and to traverse each block `block.children`
 
@@ -28,6 +29,12 @@ Examples:
 ```LUA
 -- return all models
 local data = remote.call("helmod_interface", "get_models")
+```
+
+```LUA
+-- open a model in Helmod's window for a player
+local result = remote.call("helmod_interface", "open_model", player.index, "model_3")
+if not result.ok then player.print(result.error) end
 ```
 
 ```LUA
