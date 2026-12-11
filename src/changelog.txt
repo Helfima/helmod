@@ -1,8 +1,12 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.4
-Date: ????
+Date: 2026-12-11
   Features:
     - Added remote function open_model to open a model in the production panel for a player
+  Changes:
+    - Added a test to filter a machine with fixed recipe
+    - Added recipes in recipe selector when there no ingredient or product
+    - Changed default key binding to open recipe selector : SHIFT + O
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.3
 Date: 2026-12-06

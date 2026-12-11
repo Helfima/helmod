@@ -249,7 +249,7 @@ help_data.control.content.control = {
   localised_text = "control-hotkey",
   desc = true,
   list = "none",
-  count = 3
+  count = 7
 }
 help_data.tips = {
   name = "tips",

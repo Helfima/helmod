@@ -24,7 +24,7 @@ data:extend(
     {
       type = "custom-input",
       name = "helmod-recipe-selector-open",
-      key_sequence = "O",
+      key_sequence = "SHIFT + O",
       consuming = "none"
 
     },

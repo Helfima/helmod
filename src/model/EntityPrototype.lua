@@ -37,6 +37,13 @@ function EntityPrototype:getAllowedModuleCategories()
 end
 
 -------------------------------------------------------------------------------
+---Return fixed recipe
+---@return LuaRecipePrototype
+function EntityPrototype:getFixedRecipe()
+  return self.lua_prototype.fixed_recipe
+end
+
+-------------------------------------------------------------------------------
 ---Return ingredient_count
 ---@return number
 function EntityPrototype:getIngredientCount()

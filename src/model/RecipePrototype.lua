@@ -171,6 +171,13 @@ function RecipePrototype:getAllowedMachines()
                                 end
                             end
                         end
+                        -- check fixed recipe
+                        if is_valid and self.lua_type == defines.mod.recipes.recipe.name then
+                            local fixed_recipe = factory_prototype:getFixedRecipe()
+                            if fixed_recipe ~= nil  then
+                                is_valid = self.lua_prototype.name == fixed_recipe.name
+                            end
+                        end
                         if is_valid == true then
                             table.insert(all_productions, production)
                             all_ready[production.name] = true
