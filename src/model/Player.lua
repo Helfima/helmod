@@ -1436,6 +1436,19 @@ function Player.getOffshorePumps()
 end
 
 -------------------------------------------------------------------------------
+---Return the name of the only fluid that an Offshore-Pump can produce
+---@param lua_prototype LuaEntityPrototype
+---@return string | nil --nil if the fluid is defined by the tile
+function Player.getOffshorePumpFilter(lua_prototype)
+    for _, fluidbox in pairs(lua_prototype.fluidbox_prototypes) do
+        if fluidbox.filter ~= nil and fluidbox.production_type == "output" then
+            return fluidbox.filter.name
+        end
+    end
+    return nil
+end
+
+-------------------------------------------------------------------------------
 ---Return module effects
 ---@param module ModuleData
 ---@return ModuleEffectsData
@@ -1597,11 +1610,27 @@ function Player.getFluidRecipes()
         if tile.fluid then
             local recipe = Player.buildFluidRecipe(tile.fluid.name, {}, nil)
             recipe.subgroup = { name = "helmod-fluid", order = "bbbb" }
+            recipe.is_tile_fluid = true
             if not recipes[tile.fluid.name] then
                 recipes[tile.fluid.name] = recipe
             end
             if tile.hidden then
                 recipes[tile.fluid.name].hidden = true
+            end
+        end
+    end
+
+    ---Offshore pumps with a filter produce their own fluid on any tile
+    for _, lua_entity in pairs(Player.getOffshorePumps()) do
+        local fluid_name = Player.getOffshorePumpFilter(lua_entity)
+        if fluid_name ~= nil then
+            if not recipes[fluid_name] then
+                local recipe = Player.buildFluidRecipe(fluid_name, {}, nil)
+                recipe.subgroup = { name = "helmod-fluid", order = "bbbb" }
+                recipe.hidden = lua_entity.hidden
+                recipes[fluid_name] = recipe
+            elseif not lua_entity.hidden then
+                recipes[fluid_name].hidden = false
             end
         end
     end

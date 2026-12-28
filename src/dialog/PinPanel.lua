@@ -294,7 +294,7 @@ function PinPanel:addProductionBlockRow(gui_table, model, block, recipe)
         local cell_beacons = GuiElement.add(gui_table, GuiFlowH("beacon", recipe.id))
         cell_beacons.style.horizontally_stretchable = false
         cell_beacons.style.horizontal_spacing = 2
-        if beacons ~= nil then
+        if beacons ~= nil and EntityPrototype(recipe.factory):isSupportBeacon() then
             for index, beacon in pairs(beacons) do
                 if block.by_limit == true and block.count > 1 then
                     beacon.limit_count = beacon.count / block.count

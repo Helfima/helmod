@@ -171,6 +171,15 @@ function RecipePrototype:getAllowedMachines()
                                 end
                             end
                         end
+                        --- check offshore pump filter
+                        if is_valid and self.lua_type == defines.mod.recipes.fluid.name then
+                            local filter_name = Player.getOffshorePumpFilter(factory_prototype:native())
+                            if filter_name ~= nil then
+                                is_valid = filter_name == self.lua_prototype.name
+                            else
+                                is_valid = self.lua_prototype.is_tile_fluid == true
+                            end
+                        end
                         -- check fixed recipe
                         if is_valid and self.lua_type == defines.mod.recipes.recipe.name then
                             local fixed_recipe = factory_prototype:getFixedRecipe()
@@ -188,6 +197,18 @@ function RecipePrototype:getAllowedMachines()
         end
     end
     return all_productions
+end
+
+-------------------------------------------------------------------------------
+---Check if the machine can make the recipe
+---@param machine_name string
+---@return boolean
+function RecipePrototype:isAllowedMachine(machine_name)
+    if self.lua_prototype == nil then return false end
+    for _, machine in pairs(self:getAllowedMachines()) do
+        if machine.name == machine_name then return true end
+    end
+    return false
 end
 
 -------------------------------------------------------------------------------
@@ -296,6 +317,23 @@ function RecipePrototype:getCategory()
         return categories[index]
     end
     return nil
+end
+
+-------------------------------------------------------------------------------
+---Return category used to save the default factory and beacons
+---Pumping and mining are split because their recipes do not share the same machines
+---@return string
+function RecipePrototype:getDefaultCategory()
+    local category = self:getCategory()
+    if self.lua_prototype ~= nil then
+        if self.lua_type == defines.mod.recipes.fluid.name then
+            return string.format("%s/%s", category, self.lua_prototype.name)
+        elseif self.lua_type == defines.mod.recipes.resource.name then
+            local resource = Player.getEntityPrototype(self.lua_prototype.name)
+            return string.format("%s/%s", category, resource.resource_category)
+        end
+    end
+    return category
 end
 
 -------------------------------------------------------------------------------

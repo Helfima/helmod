@@ -277,11 +277,12 @@ function EntityPrototype:getBaseEffect()
   return empty_effect
 end
 
+---Entities without effect receiver (ex: offshore pump, boiler) ignore modules and beacons
 local empty_effect_receiver = {
   base_effect = empty_effect,
-  uses_module_effects = true,
-  uses_beacon_effects = true,
-  uses_surface_effects = true
+  uses_module_effects = false,
+  uses_beacon_effects = false,
+  uses_surface_effects = false
 }
 -------------------------------------------------------------------------------
 ---Return base effect
@@ -294,6 +295,20 @@ function EntityPrototype:getEffectReveiver()
     return effect_receiver
   end
   return empty_effect_receiver
+end
+
+-------------------------------------------------------------------------------
+---Return true if beacons have an effect on the entity
+---@return boolean
+function EntityPrototype:isSupportBeacon()
+  if self:getEffectReveiver().uses_beacon_effects ~= true then return false end
+  local allowed_effects = self:getAllowedEffects()
+  if allowed_effects == nil then return true end
+  ---Some machines accept beacons but allow no effect (ex: burner mining drill)
+  for _, allowed in pairs(allowed_effects) do
+    if allowed then return true end
+  end
+  return false
 end
 
 -------------------------------------------------------------------------------

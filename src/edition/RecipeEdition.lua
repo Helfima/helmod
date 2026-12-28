@@ -116,6 +116,22 @@ function RecipeEdition:getTabPanel()
 end
 
 -------------------------------------------------------------------------------
+---Show or hide the beacon panel
+---@param visible boolean
+function RecipeEdition:setBeaconPanelVisible(visible)
+    local _, beacon_panel = self:getTabPanel()
+    local parent = beacon_panel.parent
+    if parent.type == "tabbed-pane" then
+        parent.tabs[2].tab.visible = visible
+        if not visible then
+            parent.selected_tab_index = 1
+        end
+    else
+        beacon_panel.visible = visible
+    end
+end
+
+-------------------------------------------------------------------------------
 ---Get or create factory panel
 ---@return LuaGuiElement, LuaGuiElement
 function RecipeEdition:getFactoryTablePanel()
@@ -638,18 +654,29 @@ function RecipeEdition:onUpdate(event)
     self:updateHeader(event)
     local recipe_prototype = RecipePrototype(recipe)
     if recipe ~= nil and recipe_prototype:isSupportFactory() then
+        local factory_prototype = EntityPrototype(recipe.factory)
+        local has_module_slots = factory_prototype:getModuleInventorySize() > 0
+        local is_support_beacon = factory_prototype:isSupportBeacon()
+        local _, factory_module_panel = self:getFactoryTablePanel()
+        factory_module_panel.visible = has_module_slots
+        self:setBeaconPanelVisible(is_support_beacon)
         if recipe.type == "energy" then
             self:updateFactoryInfo(event)
         else
             self:updateFactoryInfoTool(event)
             self:updateFactoryInfo(event)
-            self:updateFactoryModulesActive(event)
-            self:updateFactoryModules(event)
 
-            self:updateBeaconInfoTool(event)
-            self:updateBeaconInfo(event)
-            self:updateBeaconModulesActive(event)
-            self:updateBeaconModules(event)
+            if has_module_slots then
+                self:updateFactoryModulesActive(event)
+                self:updateFactoryModules(event)
+            end
+
+            if is_support_beacon then
+                self:updateBeaconInfoTool(event)
+                self:updateBeaconInfo(event)
+                self:updateBeaconModulesActive(event)
+                self:updateBeaconModules(event)
+            end
         end
     end
 end

@@ -157,7 +157,7 @@ end
 function User.getDefaultFactory(recipe)
     local default_factory = User.getParameter("default_factory")
     local recipe_prototype = RecipePrototype(recipe)
-    local category = recipe_prototype:getCategory()
+    local category = recipe_prototype:getDefaultCategory()
     if category ~= nil and default_factory ~= nil and default_factory[category] ~= nil then
         local default_machine = default_factory[category]
         local prototype = Player.getEntityPrototype(default_machine.name)
@@ -178,7 +178,7 @@ end
 function User.setDefaultFactory(recipe)
     local default_factory = User.getParameter("default_factory") or {}
     local recipe_prototype = RecipePrototype(recipe)
-    local category = recipe_prototype:getCategory()
+    local category = recipe_prototype:getDefaultCategory()
     local factory = recipe.factory
     if category ~= nil then
         local default_category = { name = factory.name, quality = factory.quality, fuel = factory.fuel, fuel_quality = factory.fuel_quality }
@@ -201,9 +201,13 @@ end
 function User.getDefaultBeacons(recipe)
     local default_beacons = User.getParameter("default_beacons")
     local recipe_prototype = RecipePrototype(recipe)
-    local category = recipe_prototype:getCategory()
+    local category = recipe_prototype:getDefaultCategory()
     if category ~= nil and default_beacons ~= nil and default_beacons[category] ~= nil then
         return default_beacons[category]
+    end
+    ---defaults saved before getDefaultCategory
+    if default_beacons ~= nil then
+        return default_beacons[recipe_prototype:getCategory()]
     end
     return nil
 end
@@ -224,7 +228,7 @@ end
 function User.setDefaultBeacons(recipe)
     local default_beacons = User.getParameter("default_beacons") or {}
     local recipe_prototype = RecipePrototype(recipe)
-    local category = recipe_prototype:getCategory()
+    local category = recipe_prototype:getDefaultCategory()
     local beacons = recipe.beacons
     local default_category = {}
     if category ~= nil then
