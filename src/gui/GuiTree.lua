@@ -59,7 +59,7 @@ function GuiTree:event(event)
         else
             local list = element.tags.value
             parent_next.visible = true
-            self:create_tree(parent_next, list)
+            self:create_tree(parent_next, list, event.control)
         end
     end
 
@@ -172,7 +172,7 @@ function GuiTree:create_tree(parent, list, expand)
         local next = GuiElement.add(content_branch, GuiFlowV("next"))
 
         if expand and info.type == "table" then
-            self:create_tree(next, info.value, false)
+            self:create_tree(next, info.value, expand)
         else
             next.visible = false
         end

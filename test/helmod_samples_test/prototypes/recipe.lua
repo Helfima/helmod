@@ -127,4 +127,69 @@ data:extend(
       }
     }
   },
+  {
+    type = "recipe",
+    name = "helmod_test_5",
+    localised_name = "Split coal return",
+    categories = {"crafting"},
+    energy_required = 1,
+    enabled = true,
+    auto_recycle = true,
+    allow_productivity = true,
+    ingredients =
+    {
+      {type = "item", name = "coal", amount = 1, quality_min="normal"}
+    },
+    results =
+    {
+      {type = "item", name = "stone", amount = 1, ignored_by_productivity = 1},
+      {type = "item", name = "coal", amount = 1, independent_probability = 0.15},
+      {type = "item", name = "coal", amount = 1, independent_probability = 0.15, ignored_by_productivity = 1}
+    },
+    icons =
+    {
+      {
+        icon = "__base__/graphics/icons/coal.png",
+        icon_size = 64
+      },
+      {
+        icon = "__base__/graphics/icons/parameter/parameter-1.png",
+        icon_size = 64,
+        scale = 0.25,
+        shift = {7, 0}
+      }
+    }
+  },
+  {
+    type = "recipe",
+    name = "helmod_test_6",
+    localised_name = "Split coal return",
+    categories = {"crafting"},
+    energy_required = 1,
+    enabled = true,
+    auto_recycle = true,
+    allow_productivity = true,
+    ingredients =
+    {
+      {type = "item", name = "coal", amount = 1, quality_min="normal"}
+    },
+    results =
+    {
+      {type = "item", name = "stone", amount = 1, ignored_by_productivity = 1},
+      {type = "item", name = "coal", amount = 1, independent_probability = 0.3, ignored_by_productivity = 1}
+    },
+    icons =
+    {
+      {
+        icon = "__base__/graphics/icons/coal.png",
+        icon_size = 64
+      },
+      {
+        icon = "__base__/graphics/icons/parameter/parameter-1.png",
+        icon_size = 64,
+        scale = 0.25,
+        shift = {7, 0}
+      }
+    }
+  },
 })
