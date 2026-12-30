@@ -1,12 +1,22 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.4
-Date: 2026-12-11
+Date: ???
   Features:
     - Added remote function open_model to open a model in the production panel for a player
   Changes:
     - Added a test to filter a machine with fixed recipe
     - Added recipes in recipe selector when there no ingredient or product
     - Changed default key binding to open recipe selector : SHIFT + O
+    - Default machine and beacons are saved by fluid for pumping and by resource category for mining
+    - Default production of an offshore pump is the production of one pump instead of 1 fluid
+    - Beacons are hidden for machines they have no effect on (e.g.: Offshore pump, Boiler, Stone furnace)
+    - Active modules are hidden for machines without module slots
+  Bugfixes:
+    - Fixed offshore pumps with a filtered fluid box (e.g.: Angel's Seafloor pump) #639
+    - Fixed default machine and apply current machine for machines that are not crafting machines (e.g.: Offshore pump, Mining drill) #483
+    - Fixed beacons and modules having an effect on machines that ignore them (e.g.: Offshore pump)
+    - Fixed ores hidden in recipe selector by the rule that excludes recycling recipes
+    - Fixed energy of machines that need no energy (e.g.: Offshore pump)
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.3
 Date: 2026-12-06

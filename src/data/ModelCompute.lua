@@ -555,6 +555,13 @@ function ModelCompute.prepareBlockObjectives(block)
                 else
                     child_elements = recipe_prototype:getQualityProducts(child)
                 end
+                if child.type == defines.mod.recipes.fluid.name then
+                    ---one craft is only 1 fluid, use the production of one pump
+                    local factory_prototype = EntityPrototype(child.factory)
+                    if factory_prototype:getType() == "offshore-pump" then
+                        factor = factory_prototype:getPumpingSpeed() * block.time
+                    end
+                end
                 for _, lua_product in pairs(child_elements) do
                     local product = Product(lua_product)
                     local element_key = product:getTableKey()
@@ -886,7 +893,7 @@ function ModelCompute.computeModuleEffects(recipe, parameters)
         end
     end
     ---effet module beacon
-    if recipe.beacons ~= nil and effect_receiver.uses_beacon_effects then
+    if recipe.beacons ~= nil and factory_prototype:isSupportBeacon() then
         local profile_total_count = 0
         local profile_type_count = {}
         for _, beacon in pairs(recipe.beacons) do
@@ -1013,7 +1020,12 @@ function ModelCompute.computeFactory(recipe)
 
     ---effet consumption
     local energy_type = factory_prototype:getEnergyType()
-    recipe.factory.energy = factory_prototype:getEnergyConsumption() * (1 + recipe.factory.effects.consumption)
+    if energy_type == "void" then
+        ---a void energy source needs no energy
+        recipe.factory.energy = 0
+    else
+        recipe.factory.energy = factory_prototype:getEnergyConsumption() * (1 + recipe.factory.effects.consumption)
+    end
 
     ---effet pollution
     recipe.factory.pollution = factory_prototype:getPollution() * (1 + recipe.factory.effects.pollution) * (1 + recipe.factory.effects.consumption)
@@ -1035,8 +1047,9 @@ function ModelCompute.computeFactory(recipe)
 
     local beacons_energy_total = 0
     if recipe.beacons ~= nil then
+        local is_support_beacon = factory_prototype:isSupportBeacon()
         for _, beacon in pairs(recipe.beacons) do
-            if Model.countModulesModel(beacon) > 0 then
+            if is_support_beacon and Model.countModulesModel(beacon) > 0 then
                 local variant = beacon.per_factory or 0
                 -- @see ModelCompute.finalizeBlock where beacon.per_factory_constant used
                 -- per_factory_constant for 1 block

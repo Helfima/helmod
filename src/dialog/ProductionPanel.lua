@@ -1314,7 +1314,7 @@ function ProductionPanel:addTableRowRecipe(gui_table, model, block, recipe)
 	local cell_beacons = GuiElement.add(gui_table, GuiFlowH("beacon", recipe.id))
 	cell_beacons.style.horizontally_stretchable = false
 	cell_beacons.style.horizontal_spacing = 2
-	if is_support_factory then
+	if is_support_factory and EntityPrototype(recipe.factory):isSupportBeacon() then
 		local beacons = recipe.beacons
 		if beacons ~= nil then
 			for index, beacon in pairs(beacons) do

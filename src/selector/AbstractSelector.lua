@@ -639,7 +639,7 @@ function AbstractSelector:rulesFilter(prototype)
   local rules_included, rules_excluded = Player.getRules("selector-filter")
   local show = true
   ---resolve rule excluded
-  show = Player.checkRules(show, rules_excluded, self.rule_category, prototype, false)
+  show = Player.checkRules(show, rules_excluded, self.rule_category, prototype:native(), false)
   return show
 end
 
@@ -688,7 +688,7 @@ function AbstractSelector:createElementLists(event)
           if self:checkFilter(key) then
             for element_name, element in pairs(element) do
               local prototype = self:getPrototype(element)
-              if (not(self.rules_filter) or (filter_show_excludes_by_rules == true or self:rulesFilter(prototype:native()) == true)) and
+              if (not(self.rules_filter) or (filter_show_excludes_by_rules == true or self:rulesFilter(prototype) == true)) and
                 (not(self.unlock_recipe) or (filter_show_lock_recipes == true or prototype:getUnlock() == true)) and 
                 (not(self.disable_option) or (filter_show_disable == true or prototype:getEnabled() == true)) and 
                 (not(self.hidden_option) or (filter_show_hidden == true or prototype:getHidden() == false)) and

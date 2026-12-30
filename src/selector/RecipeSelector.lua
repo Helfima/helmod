@@ -8,15 +8,25 @@ require "selector.AbstractSelector"
 
 RecipeSelector = newclass(AbstractSelector)
 
+-------------------------------------------------------------------------------
+---Check the rules
+---@param prototype RecipePrototype
+---@return boolean
 function RecipeSelector:rulesFilter(prototype)
     local rules_included, rules_excluded = Player.getRules("selector-filter")
     local show = true
+    local lua_prototype = prototype:native()
+    local category = prototype:getCategory()
+    if prototype.lua_type == defines.mod.recipes.burnt.name then
+        ---use the category of the real recipe
+        category = RecipePrototype(lua_prototype.name, defines.mod.recipes.recipe.name):getCategory()
+    end
     local current_prototype = {
-        name = prototype.name,
-        type = prototype.type,
-        group = prototype.group,
-        subgroup = prototype.subgroup,
-        category = RecipePrototype(prototype.name, prototype.type):getCategory()
+        name = lua_prototype.name,
+        type = lua_prototype.type,
+        group = lua_prototype.group,
+        subgroup = lua_prototype.subgroup,
+        category = category
     }
     ---resolve rule excluded
     show = Player.checkRules(show, rules_excluded, self.rule_category, current_prototype, false)
