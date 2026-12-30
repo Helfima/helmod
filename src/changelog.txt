@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.4.4
-Date: ???
+Date: 2026-12-30
   Features:
     - Added remote function open_model to open a model in the production panel for a player
   Changes:
