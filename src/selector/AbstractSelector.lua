@@ -431,7 +431,7 @@ function AbstractSelector:translate(event)
     ---execute loop
     if event.continue and event.method == "translate" then
       local query_translate = table.remove(event.table_translate)
-      self:updateWaitMessage(string.format("Wait translate: %s", query_translate.index or 0))
+      self:updateWaitMessage({"helmod-messages.wait-translate", query_translate.index or 0})
       for _,localised_name in pairs(query_translate.list_translate) do
         User.queryTranslate(localised_name)
       end
@@ -681,7 +681,7 @@ function AbstractSelector:createElementLists(event)
       local filter_show_excludes_by_rules = User.getSetting("filter_show_excludes_by_rules")
       local query_list = table.remove(event.table_element)
       if query_list ~= nil then
-        self:updateWaitMessage(string.format("Wait list build: %s", query_list.index or 0))
+        self:updateWaitMessage({"helmod-messages.wait-list", query_list.index or 0})
 
         for key, element in pairs(query_list.list) do
           ---filter sur le nom element (product ou ingredient)
@@ -763,7 +763,7 @@ end
 
 -------------------------------------------------------------------------------
 ---Update wait message
----@param message string
+---@param message LocalisedString
 function AbstractSelector:updateWaitMessage(message)
   local panel = self:getGroupsPanel()
   local item_list_panel = self:getItemListPanel()
@@ -802,7 +802,7 @@ function AbstractSelector:updateItemList(event)
       end
     end
   else
-    event.message = "Empty list"
+    event.message = {"helmod-messages.empty-list"}
     Dispatcher:send("on_gui_message", event, self.classname)
   end
 
