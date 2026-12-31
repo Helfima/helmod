@@ -19,7 +19,11 @@ end
 ---Print message
 function Player.print(...)
     if Lua_player ~= nil then
-        Lua_player.print(table.concat({ ... }, " "))
+        if select("#", ...) == 1 and type((...)) == "table" then
+            Lua_player.print((...))
+        else
+            Lua_player.print(table.concat({ ... }, " "))
+        end
     end
 end
 
@@ -164,7 +168,7 @@ function Player.beginCrafting(item, count)
         local craft = { count = math.ceil(count), recipe = first_recipe.name, silent = false }
         Lua_player.begin_crafting(craft)
     else
-        Player.print("No recipe found for this craft!")
+        Player.print({"helmod-messages.craft-no-recipe"})
     end
 end
 
@@ -464,7 +468,7 @@ function Player.setSmartToolBuildingConstantCombinator(block)
                         signal_index = signal_index + 1
                     end
                 else
-                    Player.print(string.format("Item '%s' not exist",item_name))
+                    Player.print({"helmod-messages.missing-item", item_name})
                 end
             end
             if #section.filters > 0 then

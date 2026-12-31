@@ -11,7 +11,7 @@ local Command = {
 -- Start
 --
 function Command.start()
-    commands.add_command("helmod", "helmod commands", Command.run)
+    commands.add_command("helmod", {"helmod-messages.command-help"}, Command.run)
 end
 
 -------------------------------------------------------------------------------
@@ -42,7 +42,7 @@ function Command.help()
     for _, cmd in pairs(commands) do
         table.insert(names, cmd.name)
     end
-    Player.print(string.format("Valid arguments: %s", table.concat(names, " | ")))
+    Player.print({"helmod-messages.valid-arguments", table.concat(names, " | ")})
 end
 
 function Command.execute(parameters)
@@ -59,7 +59,7 @@ function Command.initialize()
     local commands = {}
     commands["close"] = {
         name = "CloseUI",
-        description = "Close all panels",
+        description = {"helmod-messages.close-help"},
         action = function()
             for _, location in pairs({ "top", "left", "center", "screen", "goal" }) do
                 for _, element in pairs(Player.getGui(location).children) do
@@ -68,32 +68,32 @@ function Command.initialize()
                     end
                 end
             end
-            Player.print("Close all panels executed!")
+            Player.print({"helmod-messages.closed"})
         end
     }
     commands["resetuserall"] = {
         name = "ResetUserAll",
-        description = "Reset all parameters for all users",
+        description = {"helmod-messages.reset-all-help"},
         action = function()
             User.resetAll()
-            Player.print("All Users are reseted!")
+            Player.print({"helmod-messages.reset-all"})
         end
     }
     commands["resetuser"] = {
         name = "ResetUser",
-        description = "Reset all user parameters",
+        description = {"helmod-messages.reset-user-help"},
         action = function()
             User.reset()
-            Player.print("User parameters are reseted!")
+            Player.print({"helmod-messages.reset-user"})
         end
     }
     commands["resetuserexplorer"] = {
         name = "ResetUserExplorer",
-        description = "Reset user explorer parameters",
+        description = {"helmod-messages.reset-explorer-help"},
         action = function()
             User.setParameter("explore_recipe", nil)
             User.setParameter("explore_recipe_id", nil)
-            Player.print("User explorer parameter are reseted!")
+            Player.print({"helmod-messages.reset-explorer"})
         end
     }
     return commands

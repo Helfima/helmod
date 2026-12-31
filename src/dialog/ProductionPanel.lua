@@ -1278,7 +1278,7 @@ function ProductionPanel:addTableRowRecipe(gui_table, model, block, recipe)
 	local is_support_factory = recipe_prototype:isSupportFactory()
 	GuiElement.add(cell_recipe, GuiCellRecipe(edition_panel, "OPEN", model.id, block.id, recipe.id):element(recipe):infoIcon(recipe.type) :tooltip("tooltip.edit-recipe"):color(recipe_color):broken(recipe_prototype:native() == nil) :byLimit(block.by_limit))
 	if recipe_prototype:native() == nil then
-		Player.print("ERROR: Recipe " .. recipe.name .. " not exist in game")
+		Player.print({"helmod-messages.missing-recipe", recipe.name})
 	end
 	---col energy
 	local cell_energy = GuiElement.add(gui_table, GuiTable("energy", recipe.id):column(2):style("helmod_table_list"))
@@ -2360,7 +2360,7 @@ function ProductionPanel:onEventAccessWrite(event, model, block)
 			Controller:send("on_gui_update", event)
 		end)
 		if not (ok) then
-			Player.print("Formula is not valid!")
+			Player.print({"helmod-messages.invalid-formula"})
 		end
 	end
 
@@ -2374,7 +2374,7 @@ function ProductionPanel:onEventAccessWrite(event, model, block)
 			Controller:send("on_gui_update", event)
 		end)
 		if not (ok) then
-			Player.print("Formula is not valid!")
+			Player.print({"helmod-messages.invalid-formula"})
 		end
 	end
 
